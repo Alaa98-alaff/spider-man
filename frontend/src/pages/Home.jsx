@@ -61,20 +61,40 @@ const Home = () => {
 
   const gallery = [
     {
+      image: "https://images.unsplash.com/photo-1635805737707-575885ab0820",
+      title: "Into the Spider-Verse"
+    },
+    {
+      image: "https://images.unsplash.com/photo-1521714161819-15534968fc5f",
+      title: "Guardian of the City"
+    },
+    {
+      image: "https://images.unsplash.com/photo-1524481905007-ea072534b820",
+      title: "Web of Destiny"
+    },
+    {
+      image: "https://images.pexels.com/photos/2854693/pexels-photo-2854693.jpeg",
+      title: "Urban Legend"
+    },
+    {
+      image: "https://images.pexels.com/photos/2859016/pexels-photo-2859016.jpeg",
+      title: "Web Warrior"
+    },
+    {
+      image: "https://images.unsplash.com/photo-1685638698054-bcc80454eafa",
+      title: "Silent Protector"
+    },
+    {
       image: "https://img.freepik.com/free-photo/cartoon-superhero-illustration_23-2151732549.jpg",
-      title: "Web Slinger"
+      title: "Anime Hero"
     },
     {
       image: "https://img.freepik.com/free-photo/cyberpunk-hero-neon-city_23-2151999288.jpg",
-      title: "City Guardian"
-    },
-    {
-      image: "https://img.freepik.com/free-photo/cartoon-superhero-illustration_23-2151732503.jpg",
-      title: "Night Patrol"
+      title: "Neon Nights"
     },
     {
       image: "https://img.freepik.com/free-photo/cyberpunk-heroine-soaring-through-neon-city_23-2152031305.jpg",
-      title: "Sky High"
+      title: "Sky Soaring"
     }
   ];
 
