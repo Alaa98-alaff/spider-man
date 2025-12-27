@@ -123,18 +123,18 @@ const Home = () => {
         <div className="hero-overlay"></div>
         <div className="hero-content">
           <div className="hero-text-container">
-            <h1 className="hero-title animate-hero-title">
+            <h1 className="hero-title scroll-animate fade-in-left">
               THE AMAZING
               <span className="hero-gradient-text">SPIDER-MAN</span>
             </h1>
-            <p className="hero-subtitle animate-hero-subtitle">
+            <p className="hero-subtitle scroll-animate fade-in-left delay-1">
               With great power comes great responsibility
             </p>
-            <Button className="hero-button animate-hero-button">
+            <Button className="hero-button scroll-animate fade-in-left delay-2">
               Explore the Web <ArrowRight className="ml-2" />
             </Button>
           </div>
-          <div className="hero-image-container animate-hero-image">
+          <div className="hero-image-container scroll-animate fade-in-right">
             <img 
               src="https://img.freepik.com/free-photo/cartoon-superhero-illustration_23-2151732560.jpg" 
               alt="Spider-Man Hero"
@@ -148,7 +148,7 @@ const Home = () => {
       {/* About Section */}
       <section className="about-section">
         <div className="about-container">
-          <div className="about-image-wrapper animate-slide-left">
+          <div className="about-image-wrapper scroll-animate slide-in-left">
             <img 
               src="https://img.freepik.com/free-photo/cartoon-superhero-illustration_23-2151732549.jpg"
               alt="Spider-Man Story"
@@ -156,7 +156,7 @@ const Home = () => {
             />
             <div className="about-image-glow"></div>
           </div>
-          <div className="about-content animate-slide-right">
+          <div className="about-content scroll-animate slide-in-right">
             <h2 className="section-title">
               THE STORY OF
               <span className="gradient-text"> A HERO</span>
@@ -178,7 +178,7 @@ const Home = () => {
 
       {/* Powers Section */}
       <section className="powers-section">
-        <div className="powers-header animate-fade-in">
+        <div className="powers-header scroll-animate fade-in-up">
           <h2 className="section-title text-center">
             SUPERHUMAN <span className="gradient-text">ABILITIES</span>
           </h2>
@@ -186,7 +186,7 @@ const Home = () => {
         </div>
         <div className="powers-grid">
           {powers.map((power, index) => (
-            <Card key={index} className={`power-card animate-scale-in delay-${index + 1}`}>
+            <Card key={index} className={`power-card scroll-animate scale-in delay-${index + 1}`}>
               <div className="power-icon">{power.icon}</div>
               <h3 className="power-title">{power.title}</h3>
               <p className="power-description">{power.description}</p>
@@ -195,16 +195,17 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Gallery Section */}
+      {/* Gallery Section - NEW DEDICATED SECTION */}
       <section className="gallery-section">
-        <div className="gallery-header animate-fade-in">
+        <div className="gallery-header scroll-animate fade-in-up">
           <h2 className="section-title text-center">
-            HERO <span className="gradient-text">IN ACTION</span>
+            SPIDER-MAN <span className="gradient-text">GALLERY</span>
           </h2>
+          <p className="gallery-subtitle">Witness the hero in action across dimensions</p>
         </div>
-        <div className="gallery-grid">
+        <div className="gallery-masonry">
           {gallery.map((item, index) => (
-            <div key={index} className={`gallery-item animate-zoom-in delay-${index + 1}`}>
+            <div key={index} className={`gallery-item scroll-animate zoom-in delay-${(index % 3) + 1}`}>
               <img src={item.image} alt={item.title} className="gallery-image" />
               <div className="gallery-overlay">
                 <h3 className="gallery-title">{item.title}</h3>
@@ -216,7 +217,7 @@ const Home = () => {
 
       {/* Villains Section */}
       <section className="villains-section">
-        <div className="villains-header animate-fade-in">
+        <div className="villains-header scroll-animate fade-in-up">
           <h2 className="section-title text-center">
             ROGUES <span className="gradient-text-red">GALLERY</span>
           </h2>
@@ -224,7 +225,7 @@ const Home = () => {
         </div>
         <div className="villains-grid">
           {villains.map((villain, index) => (
-            <div key={index} className={`villain-card animate-flip-in delay-${index + 1}`}>
+            <div key={index} className={`villain-card scroll-animate flip-in delay-${index + 1}`}>
               <div className="villain-image-wrapper">
                 <img src={villain.image} alt={villain.name} className="villain-image" />
                 <div className="villain-threat-badge">{villain.threat}</div>
@@ -237,7 +238,7 @@ const Home = () => {
 
       {/* CTA Section */}
       <section className="cta-section">
-        <div className="cta-content animate-bounce-in">
+        <div className="cta-content scroll-animate bounce-in">
           <h2 className="cta-title">
             JOIN THE <span className="gradient-text">SPIDER-VERSE</span>
           </h2>
