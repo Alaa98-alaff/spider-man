@@ -495,202 +495,141 @@
   transform: translateY(-3px);
 }
 
-/* Scroll Animations using view() */
+/* Scroll Animations using JavaScript Intersection Observer */
 
-/* Fade In Animation */
-.animate-fade-in {
-  animation: fadeIn linear both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 30%;
+/* Base state - elements are hidden before scrolling into view */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+/* Visible state - triggered by Intersection Observer */
+.scroll-animate.animate-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-/* Hero Animations */
-.animate-hero-title {
-  animation: slideInLeft linear both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 40%;
+/* Fade In Up */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(60px);
 }
 
-.animate-hero-subtitle {
-  animation: slideInLeft linear both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 40%;
-  animation-delay: 0.2s;
+.fade-in-up.animate-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.animate-hero-button {
-  animation: slideInLeft linear both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 40%;
-  animation-delay: 0.4s;
+/* Fade In Left */
+.fade-in-left {
+  opacity: 0;
+  transform: translateX(-80px);
 }
 
-.animate-hero-image {
-  animation: slideInRight linear both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 40%;
+.fade-in-left.animate-visible {
+  opacity: 1;
+  transform: translateX(0);
 }
 
-/* Slide Left Animation */
-.animate-slide-left {
-  animation: slideLeft linear both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 30%;
+/* Fade In Right */
+.fade-in-right {
+  opacity: 0;
+  transform: translateX(80px);
 }
 
-@keyframes slideLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-100px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.fade-in-right.animate-visible {
+  opacity: 1;
+  transform: translateX(0);
 }
 
-/* Slide Right Animation */
-.animate-slide-right {
-  animation: slideRight linear both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 30%;
+/* Slide In Left */
+.slide-in-left {
+  opacity: 0;
+  transform: translateX(-100px);
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@keyframes slideRight {
-  from {
-    opacity: 0;
-    transform: translateX(100px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.slide-in-left.animate-visible {
+  opacity: 1;
+  transform: translateX(0);
 }
 
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-80px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+/* Slide In Right */
+.slide-in-right {
+  opacity: 0;
+  transform: translateX(100px);
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(80px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.slide-in-right.animate-visible {
+  opacity: 1;
+  transform: translateX(0);
 }
 
-/* Scale In Animation */
-.animate-scale-in {
-  animation: scaleIn linear both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 30%;
+/* Scale In */
+.scale-in {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+.scale-in.animate-visible {
+  opacity: 1;
+  transform: scale(1);
 }
 
-/* Zoom In Animation */
-.animate-zoom-in {
-  animation: zoomIn linear both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 30%;
+/* Zoom In */
+.zoom-in {
+  opacity: 0;
+  transform: scale(0.5) rotate(-10deg);
+  transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@keyframes zoomIn {
-  from {
-    opacity: 0;
-    transform: scale(0.5) rotate(-5deg);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
+.zoom-in.animate-visible {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
 }
 
-/* Flip In Animation */
-.animate-flip-in {
-  animation: flipIn linear both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 30%;
+/* Flip In */
+.flip-in {
+  opacity: 0;
+  transform: perspective(1000px) rotateY(-90deg);
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@keyframes flipIn {
-  from {
-    opacity: 0;
-    transform: perspective(1000px) rotateY(-90deg);
-  }
-  to {
-    opacity: 1;
-    transform: perspective(1000px) rotateY(0deg);
-  }
+.flip-in.animate-visible {
+  opacity: 1;
+  transform: perspective(1000px) rotateY(0deg);
 }
 
-/* Bounce In Animation */
-.animate-bounce-in {
-  animation: bounceIn linear both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 30%;
+/* Bounce In */
+.bounce-in {
+  opacity: 0;
+  transform: scale(0.3) translateY(100px);
+  transition: all 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
-@keyframes bounceIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.3) translateY(100px);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.05) translateY(-10px);
-  }
-  70% {
-    transform: scale(0.95) translateY(5px);
-  }
-  100% {
-    transform: scale(1) translateY(0);
-  }
+.bounce-in.animate-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
 }
 
 /* Delay classes for staggered animations */
 .delay-1 {
-  animation-delay: 0.1s;
+  transition-delay: 0.1s;
 }
 
 .delay-2 {
-  animation-delay: 0.2s;
+  transition-delay: 0.2s;
 }
 
 .delay-3 {
-  animation-delay: 0.3s;
+  transition-delay: 0.3s;
 }
 
 .delay-4 {
-  animation-delay: 0.4s;
+  transition-delay: 0.4s;
 }
 
 /* Responsive Design */
